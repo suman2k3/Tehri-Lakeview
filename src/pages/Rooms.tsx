@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Users, Maximize2, Wifi, Car, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Users, Maximize2, Wifi, Car, ChevronLeft, ChevronRight, Wind, Zap } from 'lucide-react';
 import roomsHero from '../assets/images/rooms_hero.png';
 
 // Import Deluxe Room Gallery Images
@@ -86,7 +86,9 @@ export const Rooms: React.FC = () => {
       images: premiumImages,
       features: {
         guests: '2 Guests',
-        size: '400 sq.ft.',
+        size: '220 sq.ft.',
+        ac: 'Air Conditioned',
+        ev: 'EV Charging',
         wifi: 'Free Wifi',
         parking: 'Parking'
       }
@@ -94,12 +96,14 @@ export const Rooms: React.FC = () => {
     {
       id: 2,
       title: 'Family Room',
-      description: 'Spacious Family Rooms thoughtfully designed for families and groups. Features private balcony with panoramic mountain views, multiple bedding arrangements, free wifi, air conditioning, smart TV, and modern luxury amenities.',
+      description: 'A spacious and comfortable family room designed as two interconnected rooms, offering ample space and privacy for families and larger groups. The room features two combined living/sleeping spaces with modern amenities including air conditioners, LED TVs, mini fridge and ceiling fans.The attached private bathrooms are equipped with geysers and stylish LED mirrors, ensuring comfort and convenience throughout your stay. With cozy seating areas, generous space and beautiful surroundings, the Family Room offers a relaxed and comfortable stay for families and groups.',
       image: deluxe3,
       images: familyImages,
       features: {
         guests: '4 Guests',
-        size: '550 sq.ft.',
+        size: '220+220 sq.ft.',
+        ac: 'Air Conditioned',
+        ev: 'EV Charging',
         wifi: 'Free Wifi',
         parking: 'Parking'
       }
@@ -160,7 +164,7 @@ export const Rooms: React.FC = () => {
                   </p>
 
                   {/* Feature Icons Grid */}
-                  <div className="grid grid-cols-2 gap-y-3 gap-x-4 border-t border-b border-gray-100 py-4 mb-6">
+                  <div className="grid grid-cols-2 gap-y-3 gap-x-4 border-t border-b border-gray-100 py-4 mb-4">
                     <div className="flex items-center space-x-3 text-gray-600">
                       <Users className="w-4 h-4 text-luxury-gold stroke-[1.5]" />
                       <span className="body-text !text-sm">{room.features.guests}</span>
@@ -168,6 +172,14 @@ export const Rooms: React.FC = () => {
                     <div className="flex items-center space-x-3 text-gray-600">
                       <Maximize2 className="w-4 h-4 text-luxury-gold stroke-[1.5]" />
                       <span className="body-text !text-sm">{room.features.size}</span>
+                    </div>
+                    <div className="flex items-center space-x-3 text-gray-600">
+                      <Wind className="w-4 h-4 text-luxury-gold stroke-[1.5]" />
+                      <span className="body-text !text-sm">{room.features.ac}</span>
+                    </div>
+                    <div className="flex items-center space-x-3 text-gray-600">
+                      <Zap className="w-4 h-4 text-luxury-gold stroke-[1.5]" />
+                      <span className="body-text !text-sm">{room.features.ev}</span>
                     </div>
                     <div className="flex items-center space-x-3 text-gray-600">
                       <Wifi className="w-4 h-4 text-luxury-gold stroke-[1.5]" />
@@ -178,16 +190,16 @@ export const Rooms: React.FC = () => {
                       <span className="body-text !text-sm">{room.features.parking}</span>
                     </div>
                   </div>
-                </div>
 
-                {/* Show Details CTA */}
-                <div className="pt-2">
-                  <button 
-                    onClick={() => window.open(`https://wa.me/917840050489?text=I%20want%20to%20book%20a%20${encodeURIComponent(room.title)}%20at%20Tehri%20Lakeview`, '_blank')}
-                    className="btn-typography bg-luxury-gold hover:bg-luxury-charcoal text-white px-6 py-3 rounded transition-all duration-300 shadow-sm cursor-pointer w-full sm:w-auto"
-                  >
-                    Book Now
-                  </button>
+                  {/* Book Now CTA */}
+                  <div className="pt-2">
+                    <button 
+                      onClick={() => window.open(`https://wa.me/917840050489?text=I%20want%20to%20book%20a%20${encodeURIComponent(room.title)}%20at%20Tehri%20Lakeview`, '_blank')}
+                      className="btn-typography bg-luxury-gold hover:bg-luxury-charcoal text-white px-6 py-3 rounded transition-all duration-300 shadow-sm cursor-pointer w-full sm:w-auto"
+                    >
+                      Book Now
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>
