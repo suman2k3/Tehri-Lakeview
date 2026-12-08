@@ -1,7 +1,9 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { useEffect, useState, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { ClipboardList } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ContactPopup } from './components/ContactPopup';
 
 // Route-based code splitting for fast initial page load
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -32,10 +34,30 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
+  const { pathname } = useLocation();
+  const [isContactPopupOpen, setIsContactPopupOpen] = useState(false);
+
+  useEffect(() => {
+    // Avoid covering the Contact page's own form if the user lands directly on /contact
+    if (pathname === '/contact') return;
+
+    const timer = setTimeout(() => {
+      setIsContactPopupOpen(true);
+    }, 600);
+
+    return () => clearTimeout(timer);
+    // Run only once when the site is opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <Router>
+    <>
       <ScrollToTop />
+      <ContactPopup
+        isOpen={isContactPopupOpen}
+        onClose={() => setIsContactPopupOpen(false)}
+      />
       <div className="flex flex-col min-h-screen bg-luxury-cream">
         {/* Navigation Bar */}
         <Navbar />
@@ -60,8 +82,17 @@ const App: React.FC = () => {
         {/* Global Footer */}
         <Footer />
 
-        {/* Floating Social Media Buttons */}
+        {/* Floating Quick Action & Social Media Buttons */}
         <div className="fixed right-4 bottom-8 z-50 flex flex-col space-y-3">
+          <button
+            type="button"
+            onClick={() => setIsContactPopupOpen(true)}
+            className="w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-[#284B63] text-white border border-luxury-gold/40 hover:bg-[#1F3443] hover:scale-110 transition-all duration-300 shadow-lg cursor-pointer"
+            aria-label="Open Inquiry Form"
+            title="Quick Inquiry Form"
+          >
+            <ClipboardList className="w-5 h-5" />
+          </button>
           <a
             href="https://www.facebook.com/profile.php?id=61589532052596"
             target="_blank"
@@ -110,6 +141,14 @@ const App: React.FC = () => {
           </a>
         </div>
       </div>
+    </>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 };
