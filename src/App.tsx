@@ -4,6 +4,7 @@ import { ClipboardList } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ContactPopup } from './components/ContactPopup';
+import { RouteSEO } from './components/RouteSEO';
 
 // Route-based code splitting for fast initial page load
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -53,6 +54,7 @@ const AppContent: React.FC = () => {
 
   return (
     <>
+      <RouteSEO />
       <ScrollToTop />
       <ContactPopup
         isOpen={isContactPopupOpen}
